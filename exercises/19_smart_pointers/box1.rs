@@ -12,18 +12,18 @@
 // TODO: Use a `Box` in the enum definition to make the code compile.
 #[derive(PartialEq, Debug)]
 enum List {
-    Cons(i32, Box<List>),
+    Cons(i32, List),
     Nil,
 }
 
 // TODO: Create an empty cons list.
 fn create_empty_list() -> List {
-    List::Nil
+    todo!()
 }
 
 // TODO: Create a non-empty cons list.
 fn create_non_empty_list() -> List {
-    List::Cons(1, Box::new(create_empty_list()))
+    todo!()
 }
 
 fn main() {

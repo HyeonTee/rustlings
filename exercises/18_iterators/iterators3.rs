@@ -11,31 +11,21 @@ enum DivisionError {
 // TODO: Calculate `a` divided by `b` if `a` is evenly divisible by `b`.
 // Otherwise, return a suitable error.
 fn divide(a: i64, b: i64) -> Result<i64, DivisionError> {
-    if b == 0 {
-        return Err(DivisionError::DivideByZero);
-    } else if a == i64::MIN && b == -1 {
-        return Err(DivisionError::IntegerOverflow);
-    } else if a % b != 0 {
-        return Err(DivisionError::NotDivisible);
-    }
-
-    Ok(a / b)
+    todo!();
 }
 
 // TODO: Add the correct return type and complete the function body.
 // Desired output: `Ok([1, 11, 1426, 3])`
-fn result_with_list() -> Result<Vec<i64>, DivisionError> {
+fn result_with_list() {
     let numbers = [27, 297, 38502, 81];
     let division_results = numbers.into_iter().map(|n| divide(n, 27));
-    Ok(division_results.collect::<Result<Vec<i64>, _>>()?)
 }
 
 // TODO: Add the correct return type and complete the function body.
 // Desired output: `[Ok(1), Ok(11), Ok(1426), Ok(3)]`
-fn list_of_results() -> Vec<Result<i64, DivisionError>> {
+fn list_of_results() {
     let numbers = [27, 297, 38502, 81];
     let division_results = numbers.into_iter().map(|n| divide(n, 27));
-    division_results.collect()
 }
 
 fn main() {
@@ -49,6 +39,8 @@ mod tests {
     #[test]
     fn test_success() {
         assert_eq!(divide(81, 9), Ok(9));
+        assert_eq!(divide(81, -1), Ok(-81));
+        assert_eq!(divide(i64::MIN, i64::MIN), Ok(1));
     }
 
     #[test]
